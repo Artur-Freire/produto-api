@@ -1,0 +1,13 @@
+
+
+spring:
+  application:
+    name: produtos
+  datasource:
+    url: jdbc:postgresql://localhost:5432/produtos
+    username: postgres
+    password: SENHA
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
