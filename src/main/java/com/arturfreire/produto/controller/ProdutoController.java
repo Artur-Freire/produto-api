@@ -1,47 +1,44 @@
 package com.arturfreire.produto.controller;
 
-import com.arturfreire.produto.dto.ProdutoRequest;
-import com.arturfreire.produto.dto.ProdutoResponse;
-import com.arturfreire.produto.service.ProdutoService;
+import com.arturfreire.produto.dto.ProdutoRequestDTO;
+import com.arturfreire.produto.dto.ProdutoResponseDTO;
+import com.arturfreire.produto.service.ProductService;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-import java.net.URI;
 import java.util.List;
 
 @RestController
 @RequestMapping("/produtos")
 public class ProdutoController{
 
-    private final ProdutoService service;
+    private final ProductService service;
 
-    public ProdutoController(ProdutoService service) {
+    public ProdutoController(ProductService service) {
         this.service = service;
     }
 
     @GetMapping
-    public List<ProdutoResponse> listar() {
+    public List<ProdutoResponseDTO> listar() {
         return service.listar();
     }
 
     @GetMapping("/{id}")
-    public ProdutoResponse buscar(@PathVariable Long id) {
+    public ProdutoResponseDTO buscar(@PathVariable Long id) {
         return service.buscarPorId(id);
     }
 
     @PostMapping
-    public ResponseEntity<ProdutoResponse> criar(@Valid @RequestBody ProdutoRequest request) {
-        ProdutoResponse criado = service.criar(request);
-        URI location = ServletUriComponentsBuilder.fromCurrentRequest()
-                .path("/{id}").buildAndExpand(criado.id()).toUri();
-        return ResponseEntity.created(location).body(criado);
+    public ResponseEntity<ProdutoResponseDTO> criar(@Valid @RequestBody ProdutoRequestDTO request) {
+        ProdutoResponseDTO criado = service.criar(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(criado);
     }
 
     @PutMapping("/{id}")
-    public ProdutoResponse atualizar(@PathVariable Long id,
-                                     @Valid @RequestBody ProdutoRequest request) {
+    public ProdutoResponseDTO atualizar(@PathVariable Long id,
+                                        @Valid @RequestBody ProdutoRequestDTO request) {
         return service.atualizar(id, request);
     }
 
